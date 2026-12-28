@@ -1,43 +1,36 @@
-# Predicting how long it takes to fall asleep
+# Predicting time to fall asleep
 
-Can bedtime phone habits predict how many minutes someone takes to fall asleep? This Python project compares ten models with a simple baseline. It was a five-person project for an Advanced AI course at UT Arlington, Fall 2026.
+This project uses bedtime habits, mostly phone use, to predict how many minutes someone takes to fall asleep. It was a five-person project for an Advanced AI class at UT Arlington, Fall 2026.
 
-**The data is simulated.** The results describe patterns in that simulation, not real people.
+The dataset is simulated, so the results don't say anything about real people.
 
-## Result
+## Results
 
-The final model misses by about **6 minutes** on average. Guessing the average misses by about 15.
-
-![Error of each model](images/model-comparison.png)
-
-| Model | Test error (minutes) |
+| Model | Average error on test data (minutes) |
 | --- | --- |
-| Guess the average | 14.74 |
-| **Linear regression (chosen)** | **6.23** |
+| Always guessing the average | 14.74 |
+| Linear regression (our pick) | 6.23 |
 | Random forest, tuned | 6.18 |
 | XGBoost | 6.12 |
 
-We chose linear regression because the more complex models were barely better and it is much easier to explain.
+![Error of each model](images/model-comparison.png)
 
-- **Phone time mattered most:** 30 more minutes went with about 12.6 more minutes to fall asleep.
-- **The app mattered too:** TikTok and Reels went with the longest times, news and reading with the shortest.
+XGBoost was slightly more accurate, but only by about 0.1 minutes. We went with linear regression because it's easier to explain.
+
+Phone time had the biggest effect. In this data, 30 more minutes on the phone went with about 12.6 more minutes to fall asleep. TikTok and Reels had the longest times, and news and reading had the shortest.
 
 ![Effect of each app](images/app-weights.png)
 
-## How it was done
+## How we did it
 
-Python, pandas, scikit-learn, XGBoost and SHAP. We used 2,232 records of ages 18 to 25, an 80/20 split and 5-fold cross-validation, with all preparation done on the training data only.
+We used Python with pandas, scikit-learn, XGBoost and SHAP. The data was 2,232 records for ages 18 to 25, split 80/20, with 5-fold cross-validation.
 
-## Run it
+## Running it
 
-1. Download [the dataset from Kaggle](https://www.kaggle.com/datasets/samartalwar/sleep-debt-and-screen-time-late-night-phone-habits). It is not included here.
+1. Download [the dataset from Kaggle](https://www.kaggle.com/datasets/samartalwar/sleep-debt-and-screen-time-late-night-phone-habits).
 2. Save the CSV next to the notebook as `02-bedtime-screentime-sleep-debt.csv`.
-3. Run `pip install -r requirements.txt`, open the notebook and choose **Run All**.
+3. Run `pip install -r requirements.txt`, then open the notebook and run all cells.
 
 ## My part
 
-I built the analysis notebook (preparation, modeling, evaluation and interpretation) and worked on the report.
-
-## Limits
-
-The models may only be finding rules built into the simulation. The next step would be a real survey.
+I built the notebook (data prep, models, evaluation and interpretation) and helped write the report.
